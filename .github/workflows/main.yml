@@ -13,6 +13,15 @@ jobs:
   github-metrics:
     runs-on: ubuntu-latest
     steps:
+      - name: Default metrics
+        if: ${{ success() || failure() }}
+        uses: lowlighter/metrics@latest
+        with:
+          template: terminal
+          filename: metrics.terminal.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          base: header, activity, community, repositories, metadata
+          
       - name: Isometric commit calender
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
